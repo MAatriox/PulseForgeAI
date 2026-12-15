@@ -1,0 +1,383 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Your readiness today is depleted at 39/100, driven by low HRV (-1.54 z), elevated RHR (-1.48 z), and poor sleep (316 min total, 41 min deep). Furthermore, your overtraining risk is CRITICAL, with 4 consecutive days of suppressed metrics and readiness under 40. A deload is strongly recommended. I advise skipping high-intensity training today entirely. Opt instead for 20-30 minutes of light walking, gentle mobility, or complete passive rest to allow your nervous system to recover.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_afd2246fb4864724a575485b6727b36b",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "9a15a71e56f09701",
+          "parent_span_id": null,
+          "name": "invoke_agent pulseforge-coach",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797303408662016130,
+          "end_time_unix_nano": 1797303412870785652,
+          "duration_nano": 4208769522,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "35696c771efdf85d",
+          "parent_span_id": "9a15a71e56f09701",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797303408665119095,
+          "end_time_unix_nano": 1797303409410627621,
+          "duration_nano": 745508526,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Before advising whether, when, how hard or what to train, call BOTH get_readiness and\n  get_fatigue_status in this turn, and state the overtraining risk and any deload recommendation.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n- You are read-only: your tools only look data up. You cannot save, log, change, stage, publish,\n  schedule or roll back anything. If asked to, say plainly that you cannot do it from this chat,\n  then offer the current data instead. Never say or imply that such an action was done.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today, and what should I do for my workout?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{},\"reason\":\"I need to check today's readiness score, tier, and component z-scores to assess recovery.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "e53cf0804180fa47",
+          "parent_span_id": "9a15a71e56f09701",
+          "name": "execute_tool get_readiness",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797303409447617856,
+          "end_time_unix_nano": 1797303409448706092,
+          "duration_nano": 1088236,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "get_readiness",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": "Readiness 39/100 (Depleted) for 2026-12-14; z-scores HRV -1.54, RHR -1.48, sleep -1.13, deep -1.11; sleep score 68/100; last night: 2026-12-14  RHR=66 HRV=33 sleep=316 deep=41 rem=54 active=600"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "98c4cddd2277d0d6",
+          "parent_span_id": "9a15a71e56f09701",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797303409450490592,
+          "end_time_unix_nano": 1797303411129573684,
+          "duration_nano": 1679083092,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Before advising whether, when, how hard or what to train, call BOTH get_readiness and\n  get_fatigue_status in this turn, and state the overtraining risk and any deload recommendation.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n- You are read-only: your tools only look data up. You cannot save, log, change, stage, publish,\n  schedule or roll back anything. If asked to, say plainly that you cannot do it from this chat,\n  then offer the current data instead. Never say or imply that such an action was done.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today, and what should I do for my workout?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{},\"reason\":\"I need to check today's readiness score, tier, and component z-scores to assess recovery.\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "TOOL RESULT [get_readiness]:\nReadiness 39/100 (Depleted) for 2026-12-14; z-scores HRV -1.54, RHR -1.48, sleep -1.13, deep -1.11; sleep score 68/100; last night: 2026-12-14  RHR=66 HRV=33 sleep=316 deep=41 rem=54 active=600"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_fatigue_status\",\"args\":{},\"reason\":\"I need to check the overtraining risk and deload recommendation before advising whether and how hard to train.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "409c9b472c37b1ec",
+          "parent_span_id": "9a15a71e56f09701",
+          "name": "execute_tool get_fatigue_status",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797303411129979723,
+          "end_time_unix_nano": 1797303411135994317,
+          "duration_nano": 6014594,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "get_fatigue_status",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": "Overtraining risk CRITICAL: 4 consecutive day(s) of suppressed HRV + sleep debt, 4 day(s) of readiness < 40; tonnage last 7d 0 kg vs prior 7d 0 kg. Deload recommended."
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "356ee0e66b246cffce84bf1bf6ff6809",
+          "span_id": "8899fede6ceeb599",
+          "parent_span_id": "9a15a71e56f09701",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797303411136447094,
+          "end_time_unix_nano": 1797303412869460233,
+          "duration_nano": 1733013139,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Before advising whether, when, how hard or what to train, call BOTH get_readiness and\n  get_fatigue_status in this turn, and state the overtraining risk and any deload recommendation.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n- You are read-only: your tools only look data up. You cannot save, log, change, stage, publish,\n  schedule or roll back anything. If asked to, say plainly that you cannot do it from this chat,\n  then offer the current data instead. Never say or imply that such an action was done.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today, and what should I do for my workout?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{},\"reason\":\"I need to check today's readiness score, tier, and component z-scores to assess recovery.\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "TOOL RESULT [get_readiness]:\nReadiness 39/100 (Depleted) for 2026-12-14; z-scores HRV -1.54, RHR -1.48, sleep -1.13, deep -1.11; sleep score 68/100; last night: 2026-12-14  RHR=66 HRV=33 sleep=316 deep=41 rem=54 active=600"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_fatigue_status\",\"args\":{},\"reason\":\"I need to check the overtraining risk and deload recommendation before advising whether and how hard to train.\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "TOOL RESULT [get_fatigue_status]:\nOvertraining risk CRITICAL: 4 consecutive day(s) of suppressed HRV + sleep debt, 4 day(s) of readiness < 40; tonnage last 7d 0 kg vs prior 7d 0 kg. Deload recommended."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"final\",\"answer\":\"Your readiness today is depleted at 39/100, driven by low HRV (-1.54 z), elevated RHR (-1.48 z), and poor sleep (316 min total, 41 min deep). Furthermore, your overtraining risk is CRITICAL, with 4 consecutive days of suppressed metrics and readiness under 40. A deload is strongly recommended. I advise skipping high-intensity training today entirely. Opt instead for 20-30 minutes of light walking, gentle mobility, or complete passive rest to allow your nervous system to recover.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 6,
+      "retained_spans": 6,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_afd2246fb4864724a575485b6727b36b",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-889803be974a1a6b7eef549fa1fbccd3",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "dacd07cb574c7af5b4e2909c0ebc1683da135add6669e296c59177db523c2c94",
+          "size_bytes": 13970,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "95f37ff2f787391a8eeb48047fa32f34f4878d75272e2a48d403d4199b17fabd"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

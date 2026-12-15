@@ -1,9 +1,17 @@
 # PulseForge AI - Biometric-Driven Gym & Recovery Agent
 
-EECS 3311 course project (Stage 2 implementation). PulseForge AI imports wearable data,
+EECS 3311 course project (Stages 1 to 3). PulseForge AI imports wearable data,
 computes a daily readiness score, and uses an LLM-backed agent to adapt workouts, analyze
 meals, detect overtraining and answer coaching questions. It has a Swing **GUI** and a **CLI**,
 both built on the same facade.
+
+## Reports and demonstration videos
+
+- **Stage 3 report:** [stage3-report.pdf](stage3-report.pdf) (testing and KUMA evaluation)
+- **Stage 3 video:** https://youtu.be/FtdHmYCZ3PA
+- **Feature demonstration video (Stage 2):** https://youtu.be/iMptiQ0aN4s
+- **Stage 2 report:** [stage2-report.pdf](stage2-report.pdf)
+- **KUMA evidence:** [course-demo/results/](course-demo/results/) (ten official Cases and two retests)
 
 ## Prerequisites
 
@@ -159,7 +167,7 @@ API key with *SDK access*, *Generate cases* and *Run evaluations*.
 ### Build and test
 
 ```powershell
-mvn package          # runs 126 JUnit tests, then builds target/my-agent.jar (dependencies shaded)
+mvn package          # runs 129 JUnit tests, then builds target/my-agent.jar (dependencies shaded)
 mvn test             # tests only
 ```
 

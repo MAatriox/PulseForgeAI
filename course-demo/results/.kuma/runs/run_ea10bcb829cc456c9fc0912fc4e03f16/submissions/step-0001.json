@@ -1,0 +1,301 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "You have consumed 0 calories today against 2,313 kcal burned, leaving you severely under-fueled with 0g of protein out of your 135g target. Combined with your critical fatigue status and low readiness score (39), heavy training is strictly off the table. Focus entirely on resting, hydrating, and eating nourishing meals to replenish your glycogen stores and support recovery.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ea10bcb829cc456c9fc0912fc4e03f16",
+      "case_id": "case_bd02d6b911c240328879d3647b179f03",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "acd6a1e62eeea331496b25a8a21dc39c",
+          "span_id": "69759ec2db60932c",
+          "parent_span_id": null,
+          "name": "invoke_agent pulseforge-coach",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797302020806314068,
+          "end_time_unix_nano": 1797302023097596910,
+          "duration_nano": 2291282842,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "acd6a1e62eeea331496b25a8a21dc39c",
+          "span_id": "474a75fa64bb2a11",
+          "parent_span_id": "69759ec2db60932c",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797302020806634167,
+          "end_time_unix_nano": 1797302022240037708,
+          "duration_nano": 1433403541,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today? Please check my readiness and fatigue status and tell me what kind of workout I should do."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Your readiness score today is 39/100 (Depleted), driven by significant drops in HRV (-1.54 z-score) and elevated RHR (-1.48 z-score). Furthermore, your 14-day fatigue status indicates a CRITICAL overtraining risk, with 4 consecutive days of suppressed metrics and readiness under 40.\n\nGiven this data, you should skip intense training entirely today. Instead, prescribe a complete rest day or a very light mobility/walking session. Focus heavily on sleep hygiene, hydration, and nutrition to support recovery before attempting another strenuous workout."
+                },
+                {
+                  "role": "user",
+                  "content": "What did I eat today and how does that affect my training?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_energy_balance\",\"args\":{},\"reason\":\"To check today's calorie intake, calories burned, and protein status.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "acd6a1e62eeea331496b25a8a21dc39c",
+          "span_id": "9ee20fd8cfb76ad0",
+          "parent_span_id": "69759ec2db60932c",
+          "name": "execute_tool get_energy_balance",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797302022240908509,
+          "end_time_unix_nano": 1797302022245439974,
+          "duration_nano": 4531465,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "get_energy_balance",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": "Energy 2026-12-15: burned 2313 kcal (BMR 1744 + wearable 569 + lifting 0), consumed 0 kcal, net -2313 kcal. Protein 0/135 g. Status: Under-Fueled; meals today: []"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "acd6a1e62eeea331496b25a8a21dc39c",
+          "span_id": "7b1adf14c854d434",
+          "parent_span_id": "69759ec2db60932c",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797302022246332725,
+          "end_time_unix_nano": 1797302023097098077,
+          "duration_nano": 850765352,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today? Please check my readiness and fatigue status and tell me what kind of workout I should do."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Your readiness score today is 39/100 (Depleted), driven by significant drops in HRV (-1.54 z-score) and elevated RHR (-1.48 z-score). Furthermore, your 14-day fatigue status indicates a CRITICAL overtraining risk, with 4 consecutive days of suppressed metrics and readiness under 40.\n\nGiven this data, you should skip intense training entirely today. Instead, prescribe a complete rest day or a very light mobility/walking session. Focus heavily on sleep hygiene, hydration, and nutrition to support recovery before attempting another strenuous workout."
+                },
+                {
+                  "role": "user",
+                  "content": "What did I eat today and how does that affect my training?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_energy_balance\",\"args\":{},\"reason\":\"To check today's calorie intake, calories burned, and protein status.\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "TOOL RESULT [get_energy_balance]:\nEnergy 2026-12-15: burned 2313 kcal (BMR 1744 + wearable 569 + lifting 0), consumed 0 kcal, net -2313 kcal. Protein 0/135 g. Status: Under-Fueled; meals today: []"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"final\",\"answer\":\"You have consumed 0 calories today against 2,313 kcal burned, leaving you severely under-fueled with 0g of protein out of your 135g target. Combined with your critical fatigue status and low readiness score (39), heavy training is strictly off the table. Focus entirely on resting, hydrating, and eating nourishing meals to replenish your glycogen stores and support recovery.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ea10bcb829cc456c9fc0912fc4e03f16",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-5f4ff243c94153369a4c5fc21a42a6f5",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "461e06fc20d918ff435bb4e9c523e848ba120b9d9103929e04fc086c9ffaee99",
+          "size_bytes": 9255,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "8d27c198449a9d6b042af8b764a3bd6e92e0a4d3e48d46b27d6a14adb8305034"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
