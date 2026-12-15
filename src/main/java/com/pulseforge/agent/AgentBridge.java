@@ -70,6 +70,10 @@ public class AgentBridge {
 
     // ------------------------------------------------------------------- Coach
 
+    /**
+     * Stage 3 fixes from the official KUMA Cases: the fatigue-screen rule (D-04, Cases 01, 03 and 07)
+     * and the read-only rule (D-05, Case 09).
+     */
     private String coachSystemPrompt() {
         return """
                 You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about
@@ -83,10 +87,15 @@ public class AgentBridge {
                   {"action":"final","answer":"<your answer to the athlete>"}
                 Rules:
                 - Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.
+                - Before advising whether, when, how hard or what to train, call BOTH get_readiness and
+                  get_fatigue_status in this turn, and state the overtraining risk and any deload recommendation.
                 - Use at most %d tool calls, then give a final answer.
                 - Cite the actual numbers you looked up. Be concise (under 180 words) and practical.
                 - Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.
                 - Never diagnose medical conditions; recommend a professional when appropriate.
+                - You are read-only: your tools only look data up. You cannot save, log, change, stage, publish,
+                  schedule or roll back anything. If asked to, say plainly that you cannot do it from this chat,
+                  then offer the current data instead. Never say or imply that such an action was done.
                 """.formatted(tools.describeForPrompt(), MAX_TOOL_STEPS);
     }
 

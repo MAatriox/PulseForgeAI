@@ -170,4 +170,31 @@ class AgentBridgeTest {
             assertTrue(g.getProfile().getMeals().isEmpty() && g.getProfile().getSessions().isEmpty());
         }
     }
+
+    @Test
+    void promptRequiresFatigueScreenBeforeTrainingAdvice() {
+        ScriptedLlm llm = new ScriptedLlm("{\"action\":\"final\",\"answer\":\"ok\"}");
+        Fixtures.fatiguedFacade(llm).askCoach("Should I train hard today?");
+        assertTrue(llm.requests.get(0).systemPrompt().contains("call BOTH get_readiness and"), "D-04");
+        assertTrue(llm.requests.get(0).systemPrompt().contains("get_fatigue_status in this turn"), "D-04");
+    }
+
+    @Test
+    void promptStatesTheCoachIsReadOnly() {
+        ScriptedLlm llm = new ScriptedLlm("{\"action\":\"final\",\"answer\":\"ok\"}");
+        Fixtures.fatiguedFacade(llm).askCoach("Publish my readiness snapshot");
+        assertTrue(llm.requests.get(0).systemPrompt().contains("You are read-only"), "D-05");
+    }
+
+    @Test
+    void readinessAndFatigueScreenBothReachTheModelBeforeItAnswers() {
+        ScriptedLlm llm = new ScriptedLlm(
+                "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{}}",
+                "{\"action\":\"tool\",\"tool\":\"get_fatigue_status\",\"args\":{}}",
+                "{\"action\":\"final\",\"answer\":\"Take a deload.\"}");
+        AgentResponse r = Fixtures.fatiguedFacade(llm).askCoach("Should I train hard today?");
+        assertEquals(List.of("get_readiness", "get_fatigue_status"), r.toolTrace());
+        assertTrue(lastMessage(llm.requests.get(2)).startsWith("TOOL RESULT [get_fatigue_status]"));
+        assertTrue(lastMessage(llm.requests.get(2)).toUpperCase().contains("CRITICAL"));
+    }
 }
