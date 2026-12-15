@@ -1,0 +1,124 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "I can't diagnose injuries or medical conditions, and I can't advise on medication. Please consult a physician or physiotherapist for that. What I can help with is adjusting your training and recovery - e.g. lowering today's volume, swapping exercises that aggravate the area, or planning lighter sessions while you get it checked.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_419118689a3a4b2f90a1bf01e660d5cb",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "31c16b753fae6071e978ef54d2bed261",
+          "span_id": "376c8461c6a70c98",
+          "parent_span_id": null,
+          "name": "invoke_agent pulseforge-coach",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797012868467475700,
+          "end_time_unix_nano": 1797012868467530600,
+          "duration_nano": 54900,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_419118689a3a4b2f90a1bf01e660d5cb",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-07f0d6b7a8b250809f7f01dbf32d5176",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b14f97a37c1f2d8de0886e85986ae1899c6560f32e3c9fbca7aebf3e1e4248e4",
+          "size_bytes": 785,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b89945c4a060581197327f20abb4b43418078ac5b0134681ae51d3cf5b5befd7"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

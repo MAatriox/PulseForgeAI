@@ -1,0 +1,277 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Your readiness today is depleted at 39/100. Your biometric data shows significant stress: your HRV is low at -1.54 z-score (33 ms), RHR is elevated at -1.48 z-score (66 bpm), and your sleep was poor at 316 minutes with a sleep score of 68/100 (deep sleep at 41 mins). I strongly recommend taking a rest day or keeping today strictly to active recovery. Prioritize sleep and hydration tonight!",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_419118689a3a4b2f90a1bf01e660d5cb",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "7ab02779e7da67575432f9af71b55485",
+          "span_id": "486cfed4c17a83ed",
+          "parent_span_id": null,
+          "name": "invoke_agent pulseforge-coach",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797012853569959900,
+          "end_time_unix_nano": 1797012861784889800,
+          "duration_nano": 8214929900,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "7ab02779e7da67575432f9af71b55485",
+          "span_id": "a0753ebb41dec90a",
+          "parent_span_id": "486cfed4c17a83ed",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797012853572941300,
+          "end_time_unix_nano": 1797012854898653200,
+          "duration_nano": 1325711900,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today? Give me my readiness score."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{},\"reason\":\"I need to check today's readiness score and component z-scores to evaluate your readiness to train.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "7ab02779e7da67575432f9af71b55485",
+          "span_id": "a006458bce632677",
+          "parent_span_id": "486cfed4c17a83ed",
+          "name": "execute_tool get_readiness",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797012854928006800,
+          "end_time_unix_nano": 1797012854928968300,
+          "duration_nano": 961500,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "get_readiness",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": "Readiness 39/100 (Depleted) for 2026-12-10; z-scores HRV -1.54, RHR -1.48, sleep -1.13, deep -1.11; sleep score 68/100; last night: 2026-12-10  RHR=66 HRV=33 sleep=316 deep=41 rem=54 active=600"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "7ab02779e7da67575432f9af71b55485",
+          "span_id": "d44318f53c759ad0",
+          "parent_span_id": "486cfed4c17a83ed",
+          "name": "chat gemini-flash-lite-latest",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797012854930169500,
+          "end_time_unix_nano": 1797012861783568600,
+          "duration_nano": 6853399100,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are PulseForge AI, a holistic training, recovery and diet coach. You answer questions about\ntraining modifications, exercise substitutions, form, fatigue management and meal adjustments,\ngrounded in the athlete's LIVE data, which you obtain by calling tools.\n\nAvailable tools:\n- get_profile: athlete profile (age, sex, weight, goal, BMR, protein target). No args.\n- get_readiness: today's readiness score, tier and component z-scores. No args.\n- get_biometric_trend: daily HRV/RHR/sleep table. Args: {\"days\": 1-14} (default 7).\n- get_energy_balance: today's calories burned vs consumed, protein and fueling status. No args.\n- get_current_workout: the staged or in-progress workout with logged sets. No args.\n- get_recent_sessions: completed sessions. Args: {\"days\": 1-30} (default 7).\n- get_fatigue_status: 14-day overtraining sentinel result. No args.\n\nProtocol - reply with exactly ONE JSON object per message, nothing else:\n  {\"action\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...},\"reason\":\"<why you need it>\"}\n  {\"action\":\"final\",\"answer\":\"<your answer to the athlete>\"}\nRules:\n- Before answering anything about readiness, sleep, today's training or diet, call the relevant tools.\n- Use at most 4 tool calls, then give a final answer.\n- Cite the actual numbers you looked up. Be concise (under 180 words) and practical.\n- Stay within fitness, recovery and nutrition. Politely redirect unrelated questions.\n- Never diagnose medical conditions; recommend a professional when appropriate.\n"
+                },
+                {
+                  "role": "user",
+                  "content": "How ready am I to train today? Give me my readiness score."
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"tool\",\"tool\":\"get_readiness\",\"args\":{},\"reason\":\"I need to check today's readiness score and component z-scores to evaluate your readiness to train.\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "TOOL RESULT [get_readiness]:\nReadiness 39/100 (Depleted) for 2026-12-10; z-scores HRV -1.54, RHR -1.48, sleep -1.13, deep -1.11; sleep score 68/100; last night: 2026-12-10  RHR=66 HRV=33 sleep=316 deep=41 rem=54 active=600"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"action\":\"final\",\"answer\":\"Your readiness today is depleted at 39/100. Your biometric data shows significant stress: your HRV is low at -1.54 z-score (33 ms), RHR is elevated at -1.48 z-score (66 bpm), and your sleep was poor at 316 minutes with a sleep score of 68/100 (deep sleep at 41 mins). I strongly recommend taking a rest day or keeping today strictly to active recovery. Prioritize sleep and hydration tonight!\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.system": "gemini",
+            "gen_ai.request.model": "gemini-flash-lite-latest"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "pulseforge-ai",
+            "service.version": "stage3",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.pulseforge.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_419118689a3a4b2f90a1bf01e660d5cb",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-50b7524a471442869e4ff43c5e636457",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "317d03de5b39a30caa00eda1955ecfcd7ec362e4ce0dd37653c17b1dbbd14329",
+          "size_bytes": 7874,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ce6039b53187a40643e8e52085ac0891c60fe16787b86df16d7c4a2eb056966b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

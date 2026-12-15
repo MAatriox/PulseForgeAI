@@ -20,3 +20,6 @@ pulseforge-audit.*
 *.iml
 .DS_Store
 Thumbs.db
+
+# Stage 3 KUMA: local copy of the built JAR (rebuild with course-demo/stage3.ps1 build)
+course-demo/my-agent.jar

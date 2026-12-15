@@ -362,6 +362,11 @@ public class PulseForgeFacade {
 
     // ------------------------------------------------------------------ F09
 
+    /** Stage 3: observe coach tool executions (evaluation trace evidence). Null restores direct execution. */
+    public void setToolInterceptor(com.pulseforge.agent.ToolInterceptor interceptor) {
+        agent.setToolInterceptor(interceptor);
+    }
+
     public AgentResponse askCoach(String question) {
         AgentResponse resp = agent.queryAgent(question);
         if (resp.source().startsWith("AI")) {

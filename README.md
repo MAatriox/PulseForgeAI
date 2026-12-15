@@ -141,9 +141,65 @@ src/main/java/com/pulseforge/
   persistence/  ProfileRepository, sample data generator
   facade/       PulseForgeFacade
   ui/cli, ui/gui
-src/test/java/  TestRunner (dependency-free checks with a scripted LLM)
-sample-data/    Synthetic exports
+  app/EvalAgentSession  one in-memory coach session per KUMA Case (Stage 3)
+src/eval/java/   KUMA entry point: EvalMain, EvalTrace, model/tool trace spans (Stage 3, Maven only)
+src/test/java/   JUnit 5 suite (Stage 3) + TestRunner (Stage 2 dependency-free checks)
+course-demo/     KUMA runner, Dockerfile, requirement.md, stage3.ps1, results/
+docs/stage3/     Stage 3 report draft, AI-collaboration prompt log, evidence
 ```
+
+## Stage 3: automated tests and KUMA evaluation
+
+Stage 3 adds a Maven build (`pom.xml`), a JUnit 5 suite and a KUMA evaluation entry point.
+The plain `build.ps1` / `build.sh` build above still works and still runs the Stage 2 checks.
+
+Extra prerequisites: **Maven 3.9+**, **Docker Desktop** (running), and for official runs a KUMA
+API key with *SDK access*, *Generate cases* and *Run evaluations*.
+
+### Build and test
+
+```powershell
+mvn package          # runs 126 JUnit tests, then builds target/my-agent.jar (dependencies shaded)
+mvn test             # tests only
+```
+
+`target/my-agent.jar` is the same app (GUI / `--cli`) plus the evaluation mode:
+
+```bash
+java -jar target/my-agent.jar --eval-session
+```
+
+It reads one JSON line per input on stdin (`{"id":"1","input":"...","otlp":{...}}`) and writes one
+JSON line per response on stdout (`{"id":"1","output":"...","telemetry_export_ok":true}`). All
+inputs of one process share one coach session (profile, sample biometrics, conversation memory).
+Diagnostics go to stderr. The session is in memory only and never touches `data/profile.json`.
+
+### Local preflight and official evaluation (Docker)
+
+`course-demo/` holds the KUMA runner files (unchanged from the course template), the agent profile
+`requirement.md`, and a helper script. From `course-demo/` in PowerShell:
+
+```powershell
+.\stage3.ps1 build       # mvn package -> copy JAR to my-agent.jar -> docker build -t java-agent-eval:course .
+.\stage3.ps1 preflight   # 3 local inputs incl. a follow-up, real model, no KUMA credit
+.\stage3.ps1 catalog     # writes results/catalog.json: confirm the Strategy Group id/version
+.\stage3.ps1 evaluate    # ONE official KUMA Case (uses credit); repeat until 10 run IDs exist
+.\stage3.ps1 status      # Judge status of every saved report
+```
+
+The script reads `LLM_*` from your local `.env` into the process environment and passes them to
+Docker with `-e NAME`; it prompts for the KUMA key and clears it afterwards. No key is written to
+any file. The equivalent raw commands are in `course-demo/READ-ME-FIRST.txt`
+(`docker run --rm -e KUMA_API_KEY -e LLM_PROVIDER -e LLM_API_KEY -e LLM_MODEL -e KUMA_MAX_STEPS --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course`).
+
+Results land in `course-demo/results/`: `run_<id>-case.json` (generated Case), `run_<id>.json`
+(Judge report) and `.kuma/runs/` (step submissions and trace evidence).
+
+Trace evidence: PulseForge calls its LLM through its own JDK `HttpClient`, which the OpenAI-SDK
+auto-instrumentation in the template cannot see. `src/eval/java` therefore records a GenAI `chat`
+span around every real model call (exact messages in and text out) and an `execute_tool` span around
+every coach tool that actually runs (arguments and result), exported per input to the runner's OTLP
+endpoint.
 
 ## Known limitations
 

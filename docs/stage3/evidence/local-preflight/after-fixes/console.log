@@ -1,0 +1,14 @@
+﻿python.exe : PulseForge eval session: model Gemini (gemini-flash-lite-latest)
+ 
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 1 0 0
+Trace reasons: []
+Capture note: model request/response observations are missing.
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Preflight: execution PASS; 3 Inputs in one Java session

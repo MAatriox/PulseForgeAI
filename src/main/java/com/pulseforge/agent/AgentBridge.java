@@ -35,6 +35,7 @@ public class AgentBridge {
     private final ToolRegistry tools;
     private final CoachMemory memory;
     private WorkoutStrategy strategy;
+    private ToolInterceptor toolInterceptor = ToolInterceptor.DIRECT;
 
     public AgentBridge(LLMClient llm, ToolRegistry tools, WorkoutStrategy initialStrategy) {
         this.llm = llm;
@@ -51,6 +52,11 @@ public class AgentBridge {
 
     public WorkoutStrategy getStrategy() {
         return strategy;
+    }
+
+    /** Installs a hook around tool execution (used by the Stage 3 evaluation trace). Null restores the default. */
+    public void setToolInterceptor(ToolInterceptor interceptor) {
+        this.toolInterceptor = interceptor == null ? ToolInterceptor.DIRECT : interceptor;
     }
 
     /** UC05: generate with the active strategy; on ModelInferenceException use the offline template. */
@@ -123,7 +129,7 @@ public class AgentBridge {
                     Map<String, Object> args = Json.obj(msg, "args");
                     String observation = tool == null
                             ? "ERROR: unknown tool '" + toolName + "'. Valid tools: " + toolNames()
-                            : safeExecute(tool, args == null ? new LinkedHashMap<>() : args);
+                            : observedExecute(tool, args == null ? new LinkedHashMap<>() : args);
                     trace.add(toolName);
                     convo.add(LlmRequest.Message.assistant(Json.stringify(msg)));
                     convo.add(LlmRequest.Message.user("TOOL RESULT [" + toolName + "]:\n" + observation));
@@ -148,7 +154,7 @@ public class AgentBridge {
 
     /** Degraded mode when the LLM is unreachable: deterministic snapshot, clearly labeled. */
     private AgentResponse offlineAnswer(String reason, List<String> trace) {
-        StringBuilder sb = new StringBuilder("The AI coach is unavailable right now (" + reason + ").\n"
+        StringBuilder sb = new StringBuilder("The AI coach is unavailable right now (" + userFacingReason(reason) + ").\n"
                 + "Here is your current data so you can decide:\n");
         for (String t : List.of("get_readiness", "get_energy_balance")) {
             AgentTool tool = tools.get(t);
@@ -157,6 +163,38 @@ public class AgentBridge {
             }
         }
         return new AgentResponse(sb.toString(), trace, Guardrails.Verdict.ALLOWED, "Offline (no LLM)");
+    }
+
+    /**
+     * Stage 3 fix (defect D-02, found in the KUMA preflight): the offline reply used to embed the
+     * provider's raw JSON error body. Users now see a short cause; the HTTP status is kept so the
+     * problem is still diagnosable.
+     */
+    static String userFacingReason(String reason) {
+        if (reason == null || reason.isBlank()) {
+            return "the model returned an error";
+        }
+        java.util.regex.Matcher http = java.util.regex.Pattern.compile("^LLM HTTP (\\d{3})").matcher(reason);
+        if (http.find()) {
+            int status = Integer.parseInt(http.group(1));
+            String cause;
+            if (status == 429) {
+                cause = "the model's rate limit was reached";
+            } else if (status == 401 || status == 403) {
+                cause = "the model API key was rejected";
+            } else if (status >= 500) {
+                cause = "the model service is temporarily unavailable";
+            } else {
+                cause = "the model service rejected the request";
+            }
+            return cause + ", HTTP " + status;
+        }
+        String brief = reason.split(":\\s*[\\[{]", 2)[0].trim();
+        return brief.length() > 120 ? brief.substring(0, 120) + "..." : brief;
+    }
+
+    private String observedExecute(AgentTool tool, Map<String, Object> args) {
+        return toolInterceptor.intercept(tool, args, () -> safeExecute(tool, args));
     }
 
     private static String safeExecute(AgentTool tool, Map<String, Object> args) {
